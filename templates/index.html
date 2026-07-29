@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 300px;
+        }
+        input[type="text"] {
+            width: 90%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #qr-image {
+            margin-top: 20px;
+            max-width: 100%;
+            display: none; /* Hidden until generated */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>QR Code Generator</h2>
+        
+        <!-- Input box -->
+        <input type="text" id="urlInput" placeholder="Enter URL here...">
+        
+        <!-- Button to trigger generation -->
+        <button onclick="generateQR()">Generate QR Code</button>
+
+        <!-- Where the QR code will appear -->
+        <img id="qr-image" src="" alt="QR Code">
+    </div>
+    <script>
+        function generateQR() {
+            const url = document.getElementById('urlInput').value;
+            const qrImage = document.getElementById('qr-image');
+
+            if (!url) {
+                alert("Please enter a URL!");
+                return;
+            }
+
+            // Send the URL to our Python backend
+            fetch('/generate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ url: url }),
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    alert(data.error);
+                } else {
+                    // Display the image returned from Python
+                    qrImage.src = 'data:image/png;base64,' + data.qr_code;
+                    qrImage.style.display = 'block';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert("Something went wrong!");
+            });
+        }
+    </script>
+    
+</body>
+</html>
