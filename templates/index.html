@@ -60,41 +60,58 @@
 
         <!-- Where the QR code will appear -->
         <img id="qr-image" src="" alt="QR Code">
+
+        <!-- Download button -->
+        <button id="downloadBtn" style="display: none;" onclick="downloadQR()">Download QR Code</button>
     </div>
     <script>
-        function generateQR() {
-            const url = document.getElementById('urlInput').value;
-            const qrImage = document.getElementById('qr-image');
+    function generateQR() {
+        const url = document.getElementById('urlInput').value;
+        const qrImage = document.getElementById('qr-image');
+        const downloadBtn = document.getElementById('downloadBtn');
 
-            if (!url) {
-                alert("Please enter a URL!");
-                return;
-            }
-
-            // Send the URL to our Python backend
-            fetch('/generate', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ url: url }),
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.error) {
-                    alert(data.error);
-                } else {
-                    // Display the image returned from Python
-                    qrImage.src = 'data:image/png;base64,' + data.qr_code;
-                    qrImage.style.display = 'block';
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                alert("Something went wrong!");
-            });
+        if (!url) {
+            alert("Please enter a URL!");
+            return;
         }
-    </script>
-    
-</body>
-</html>
+
+        fetch('/generate', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ url: url }),
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                alert(data.error);
+            } else {
+                // Display QR code
+                qrImage.src = 'data:image/png;base64,' + data.qr_code;
+                qrImage.style.display = 'block';
+
+                // Show download button
+                downloadBtn.style.display = 'block';
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert("Something went wrong!");
+        });
+    }
+
+    function downloadQR() {
+        const qrImage = document.getElementById('qr-image');
+
+        // Create temporary download link
+        const link = document.createElement('a');
+        link.href = qrImage.src;
+        link.download = 'qr-code.png';
+
+        // Trigger download
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+</script>
