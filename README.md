@@ -33,3 +33,7 @@ The `url` field also accepts plain text. The server trims surrounding whitespace
 
 - Allow custom foreground and background colors.
 - Support for WiFi, vCard, and SMS QR codes.
+
+## Suggest a feature
+
+Have another QR code format or customization option in mind? [Open a feature request](https://github.com/itsjayeshk/QR_Code_Generator/issues/new) and describe what you want to scan, what should happen after scanning, and which device or app you use. Use fictional data in examples.
