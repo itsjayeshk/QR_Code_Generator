@@ -4,6 +4,10 @@ A simple, fast, and clean web application to generate QR codes for any URL or te
 
 **Live:** https://qr-code-generator-lb3z.onrender.com/
 
+**Privacy tip:** The hosted app sends your text to the server to generate the QR code. Avoid entering passwords, private links, or access tokens. Anyone who scans the image can also read the encoded text.
+
+After generating a code, select **Download QR Code** to save the PNG.
+
 ## Generate a QR code from JavaScript
 
 Run this example in the browser console on the [live app](https://qr-code-generator-lb3z.onrender.com/). It sends a URL to `POST /generate` and displays the resulting QR code below the form.
@@ -27,6 +31,5 @@ The `url` field also accepts plain text. The server trims surrounding whitespace
 
 ## Coming Soon
 
-- Add a **Download QR Code** button.
 - Allow custom foreground and background colors.
 - Support for WiFi, vCard, and SMS QR codes.
