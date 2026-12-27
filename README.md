@@ -33,3 +33,4 @@ The `url` field also accepts plain text. The server trims surrounding whitespace
 
 - Allow custom foreground and background colors.
 - Support for WiFi, vCard, and SMS QR codes.
+- More features
