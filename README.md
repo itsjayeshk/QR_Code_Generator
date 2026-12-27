@@ -4,6 +4,27 @@ A simple, fast, and clean web application to generate QR codes for any URL or te
 
 **Live:** https://qr-code-generator-lb3z.onrender.com/
 
+## Generate a QR code from JavaScript
+
+Run this example in the browser console on the [live app](https://qr-code-generator-lb3z.onrender.com/). It sends a URL to `POST /generate` and displays the resulting QR code below the form.
+
+```js
+const response = await fetch("/generate", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ url: "https://example.com" })
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.error)
+
+const image = new Image()
+image.alt = "QR code for example.com"
+image.src = `data:image/png;base64,${data.qr_code}`
+document.body.append(image)
+```
+
+The `url` field also accepts plain text. The server trims surrounding whitespace and returns a Base64-encoded PNG in `qr_code`. If the JSON object omits `url` or the string is blank, the server returns HTTP 400 with `{"error":"URL is required"}`.
+
 ## Coming Soon
 
 - Add a **Download QR Code** button.
